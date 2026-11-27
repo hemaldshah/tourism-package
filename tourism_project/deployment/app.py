@@ -4,7 +4,7 @@ import pandas as pd
 import joblib
 
 # Load the serialized pipeline committed by the CI/CD workflow (sits next to this file)
-model_path = os.path.join(os.path.dirname(__file__), "best_tourism_modelproject_v1.joblib")
+model_path = os.path.join(os.path.dirname(__file__), "best_tourismproject_model_v1.joblib")
 model = joblib.load(model_path)
 
 # Streamlit UI
