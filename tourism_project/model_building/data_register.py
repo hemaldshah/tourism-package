@@ -31,7 +31,7 @@ expected_columns = [  "CustomerID",
 missing = [c for c in expected_columns if c not in df.columns]
 if missing:
     raise ValueError(f"Dataset is missing expected columns: {missing}")
-else
+else:
     print("Dataset is valid.")
 
 print("Dataset registered successfully.")
