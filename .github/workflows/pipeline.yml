@@ -12,7 +12,7 @@ permissions:
 # Prevent concurrent runs on main from colliding on git push
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: True
 
 jobs:
   # ---------- JOB 1: Register Dataset ----------
