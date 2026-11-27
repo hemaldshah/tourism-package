@@ -63,42 +63,9 @@ target_variable = 'ProdTaken'
 X = df.drop(target_variable, axis=1)
 y = df[target_variable]
 
-# perform encoding for categorical columns
-from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
-
-
-binary_cols = ['TypeofContact', 'Gender']
-nominal_cols = ['Occupation', 'MaritalStatus']
-ordinal_cols = ['Designation', 'ProductPitched']
-
-ordinal_categories = [
-    ['Executive', 'Manager', 'Senior Manager', 'AVP', 'VP'],          # Designation
-    ['Basic', 'Standard', 'Deluxe', 'Super Deluxe', 'King']           # ProductPitched
-]
-
-preprocessor = ColumnTransformer(
-    transformers=[
-        ('binary', OneHotEncoder(drop='if_binary', handle_unknown='ignore'), binary_cols),
-        ('nominal', OneHotEncoder(handle_unknown='ignore', sparse_output=False), nominal_cols),
-        ('ordinal', OrdinalEncoder(categories=ordinal_categories), ordinal_cols),
-    ],
-    remainder='passthrough'
-)
-
-transformed_data = preprocessor.fit_transform(X)
-X_encoded = pd.DataFrame(
-    transformed_data,
-    columns=preprocessor.get_feature_names_out(),
-    index=df.index
-)
-
-#view the head rows of endcoded dataset
-X_encoded.head()
-
 # Perform train-test split
 Xtrain, Xtest, ytrain, ytest = train_test_split(
-    X_encoded, y, test_size=0.2, random_state=42, stratify=y
+    X, y, test_size=0.2, random_state=42, stratify=y
 )
 
 Xtrain.to_csv("Xtrain.csv", index=False)
