@@ -3,7 +3,7 @@ import pandas as pd
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
-# for model training, tuning, and evaluation
+# for model training, tuning and evaluation
 import xgboost as xgb
 from sklearn.model_selection import GridSearchCV
 from sklearn.metrics import classification_report
@@ -109,7 +109,7 @@ with mlflow.start_run():
         "test_f1-score": test_report["1"]["f1-score"]
     })
 
-    # Save next to app.py so the Streamlit app can load it directly, and log
+    # Save next to app.py so the Streamlit app can load it directly and log
     # it as an MLflow artifact for traceability
     model_path = "tourism_project/deployment/best_tourismproject_model_v1.joblib"
     joblib.dump(best_model, model_path)
